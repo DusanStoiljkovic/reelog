@@ -14,6 +14,7 @@ import com.dusanstoiljkovic.reelog.core.data.HttpClientFactory
 import com.dusanstoiljkovic.reelog.core.data.createHttpEngine
 import com.dusanstoiljkovic.reelog.core.di.movieModule
 import com.dusanstoiljkovic.reelog.core.di.networkModule
+import com.dusanstoiljkovic.reelog.core.presentation.theme.ReelogTheme
 import com.dusanstoiljkovic.reelog.movie.data.network.MovieApi
 import com.dusanstoiljkovic.reelog.movie.data.repository.DefaultMovieRepository
 import com.dusanstoiljkovic.reelog.movie.presentation.search.SearchScreenRoot
@@ -25,9 +26,8 @@ import org.koin.compose.viewmodel.koinViewModel
 @Preview
 fun App() {
     KoinApplication(application = { modules(networkModule, movieModule)}) {
-        MaterialTheme {
-            val viewModel = koinViewModel<SearchViewModel>()
-            SearchScreenRoot(viewModel)
+        ReelogTheme {
+            MainScreen()
         }
     }
 }
