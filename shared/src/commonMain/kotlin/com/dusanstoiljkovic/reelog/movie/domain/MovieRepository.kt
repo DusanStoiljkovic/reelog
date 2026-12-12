@@ -1,0 +1,7 @@
+package com.dusanstoiljkovic.reelog.movie.domain
+
+import com.dusanstoiljkovic.reelog.core.domain.Result
+
+interface MovieRepository {
+    suspend fun searchMovies(query: String): Result<List<Movie>>
+}
