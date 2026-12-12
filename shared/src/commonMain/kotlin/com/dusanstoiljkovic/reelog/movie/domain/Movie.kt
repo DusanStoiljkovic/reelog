@@ -6,5 +6,5 @@ data class Movie(
     val year: Int?,
     val posterUrl: String?,
     val rating: Double,
-    var overview: String
+    val overview: String
 )
