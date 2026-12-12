@@ -25,16 +25,21 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dusanstoiljkovic.reelog.core.domain.DataError
+import com.dusanstoiljkovic.reelog.core.presentation.toMessage
 import com.dusanstoiljkovic.reelog.movie.presentation.components.MovieListItem
 import com.dusanstoiljkovic.reelog.movie.presentation.components.StateMessage
 
 @Composable
-fun SearchScreenRoot(viewModel: SearchViewModel) {
+fun SearchScreenRoot(
+    viewModel: SearchViewModel,
+    onMovieClick: (Int) -> Unit
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     SearchScreen(
         state = state,
         onQueryChange = viewModel::onQueryChange,
-        onSearch = viewModel::onSearch
+        onSearch = viewModel::onSearch,
+        onMovieClick = onMovieClick
     )
 }
 
@@ -43,6 +48,7 @@ fun SearchScreen(
     state: SearchUiState,
     onQueryChange: (String) -> Unit,
     onSearch: () -> Unit,
+    onMovieClick: (Int) -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -97,7 +103,7 @@ fun SearchScreen(
                     items(state.movies, key = { it.id }) { movie ->
                         MovieListItem(
                             movie = movie,
-                            onClick = {}
+                            onClick = { onMovieClick(movie.id) }
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     }
@@ -105,11 +111,4 @@ fun SearchScreen(
             }
         }
     }
-}
-
-private fun DataError.toMessage(): String = when (this) {
-    DataError.NO_INTERNET -> "No internet connection. Check your network and try again."
-    DataError.SERVER -> "Something went wrong on our side. Please try again later."
-    DataError.SERIALIZATION -> "We couldn't read the response. Please try again."
-    DataError.UNKNOWN -> "Something went wrong. Please try again."
 }

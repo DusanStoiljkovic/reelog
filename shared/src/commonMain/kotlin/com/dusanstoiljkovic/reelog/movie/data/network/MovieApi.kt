@@ -1,5 +1,6 @@
 package com.dusanstoiljkovic.reelog.movie.data.network
 
+import com.dusanstoiljkovic.reelog.movie.data.dto.MovieDetailsDto
 import com.dusanstoiljkovic.reelog.movie.data.dto.MovieSearchResponseDto
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -13,6 +14,10 @@ class MovieApi(private val httpClient: HttpClient) {
             parameter("page", page)
             parameter("include_adult", false)
         }.body()
+    }
+
+    suspend fun getMovieDetails(movieId: Int): MovieDetailsDto {
+        return httpClient.get("movie/$movieId").body()
     }
 
 }

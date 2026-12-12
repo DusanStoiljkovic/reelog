@@ -16,6 +16,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.dusanstoiljkovic.reelog.core.presentation.navigation.Route
+import com.dusanstoiljkovic.reelog.movie.presentation.details.MovieDetailsScreenRoot
+import com.dusanstoiljkovic.reelog.movie.presentation.details.MovieDetailsViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.search.SearchScreenRoot
 import com.dusanstoiljkovic.reelog.movie.presentation.search.SearchViewModel
 import org.koin.compose.viewmodel.koinViewModel
@@ -53,7 +55,18 @@ fun MainScreen() {
         ) {
             composable<Route.Search> {
                 val searchViewModel = koinViewModel<SearchViewModel>()
-                SearchScreenRoot(searchViewModel)
+                SearchScreenRoot(
+                    searchViewModel,
+                    onMovieClick = { id -> navController.navigate(Route.MovieDetails(id))}
+                )
+            }
+
+            composable<Route.MovieDetails> {
+                val movieDetailsViewModel = koinViewModel<MovieDetailsViewModel>()
+                MovieDetailsScreenRoot(
+                    movieDetailsViewModel,
+                    onBack = { navController.popBackStack() }
+                )
             }
         }
 
