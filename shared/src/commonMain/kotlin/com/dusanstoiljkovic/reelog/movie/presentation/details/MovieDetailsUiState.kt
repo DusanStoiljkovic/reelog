@@ -6,6 +6,7 @@ import com.dusanstoiljkovic.reelog.movie.domain.MovieDetails
 
 data class MovieDetailsUiState(
     val isLoading: Boolean = true,
+    val isInWatchlist: Boolean = false,
     val movie: MovieDetails? = null,
     val error: DataError? = null
 )

@@ -65,7 +65,7 @@ fun MainScreen() {
                 val movieDetailsViewModel = koinViewModel<MovieDetailsViewModel>()
                 MovieDetailsScreenRoot(
                     movieDetailsViewModel,
-                    onBack = { navController.popBackStack() }
+                    onBack = { navController.popBackStack() },
                 )
             }
         }

@@ -2,11 +2,16 @@ package com.dusanstoiljkovic.reelog.core.di
 
 import com.dusanstoiljkovic.reelog.core.data.HttpClientFactory
 import com.dusanstoiljkovic.reelog.core.data.createHttpEngine
+import com.dusanstoiljkovic.reelog.movie.data.local.AppDatabase
+import com.dusanstoiljkovic.reelog.movie.data.local.createRoomDatabase
 import com.dusanstoiljkovic.reelog.movie.data.network.MovieApi
 import com.dusanstoiljkovic.reelog.movie.data.repository.DefaultMovieRepository
+import com.dusanstoiljkovic.reelog.movie.domain.DefaultWatchlistRepository
 import com.dusanstoiljkovic.reelog.movie.domain.MovieRepository
+import com.dusanstoiljkovic.reelog.movie.domain.WatchlistRepository
 import com.dusanstoiljkovic.reelog.movie.presentation.details.MovieDetailsViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.search.SearchViewModel
+import com.dusanstoiljkovic.reelog.movie.data.local.DatabaseFactory
 import org.koin.dsl.module
 import org.koin.core.module.dsl.viewModel
 
@@ -18,5 +23,15 @@ val movieModule = module {
     single { MovieApi(get()) }
     single<MovieRepository> { DefaultMovieRepository(get()) }
     viewModel { SearchViewModel(get()) }
-    viewModel { MovieDetailsViewModel(get(), get()) }
+    viewModel { MovieDetailsViewModel(
+        get(),
+        get(),
+        watchlistRepository = get()
+    ) }
+}
+
+val databaseModule = module {
+    single { createRoomDatabase(get<DatabaseFactory>()) }
+    single { get<AppDatabase>().watchlistDao() }
+    single<WatchlistRepository> { DefaultWatchlistRepository(get()) }
 }

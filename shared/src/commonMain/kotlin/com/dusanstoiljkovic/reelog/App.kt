@@ -25,9 +25,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 @Preview
 fun App() {
-    KoinApplication(application = { modules(networkModule, movieModule)}) {
-        ReelogTheme {
-            MainScreen()
-        }
+    ReelogTheme {
+        MainScreen()
     }
 }

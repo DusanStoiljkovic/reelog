@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,22 +26,24 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.dusanstoiljkovic.reelog.core.presentation.toMessage
 import com.dusanstoiljkovic.reelog.movie.domain.MovieDetails
+import com.dusanstoiljkovic.reelog.movie.domain.WatchlistRepository
 import com.dusanstoiljkovic.reelog.movie.presentation.components.StateMessage
 import kotlin.math.roundToInt
 
 @Composable
 fun MovieDetailsScreenRoot(
     viewModel: MovieDetailsViewModel,
-    onBack: () -> Unit
+    onBack: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    MovieDetailsScreen(state = state, onBack = onBack)
+    MovieDetailsScreen(state = state, onBack = onBack, onToggleWatchlist = viewModel::onToggleWatchlist)
 }
 
 @Composable
 fun MovieDetailsScreen(
     state: MovieDetailsUiState,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onToggleWatchlist: () -> Unit
 ) {
     when {
         state.isLoading -> {
@@ -55,7 +58,7 @@ fun MovieDetailsScreen(
             )
         }
         state.movie != null -> {
-            MovieDetailsContent(movie = state.movie, onBack = onBack)
+            MovieDetailsContent(movie = state.movie, onBack = onBack, onToggleWatchlist = onToggleWatchlist, isInWatchList = state.isInWatchlist)
         }
     }
 }
@@ -63,7 +66,9 @@ fun MovieDetailsScreen(
 @Composable
 private fun MovieDetailsContent(
     movie: MovieDetails,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    isInWatchList: Boolean,
+    onToggleWatchlist: () -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -127,6 +132,10 @@ private fun MovieDetailsContent(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+
+            Button(onClick = onToggleWatchlist) {
+                Text(if(isInWatchList) "Remove from watchlist" else "Add to watchlist")
             }
 
             movie.tagline?.let {
