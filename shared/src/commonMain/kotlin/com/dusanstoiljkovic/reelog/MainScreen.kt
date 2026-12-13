@@ -20,6 +20,8 @@ import com.dusanstoiljkovic.reelog.movie.presentation.details.MovieDetailsScreen
 import com.dusanstoiljkovic.reelog.movie.presentation.details.MovieDetailsViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.search.SearchScreenRoot
 import com.dusanstoiljkovic.reelog.movie.presentation.search.SearchViewModel
+import com.dusanstoiljkovic.reelog.movie.presentation.watchlist.WatchlistScreenRoot
+import com.dusanstoiljkovic.reelog.movie.presentation.watchlist.WatchlistViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -66,6 +68,14 @@ fun MainScreen() {
                 MovieDetailsScreenRoot(
                     movieDetailsViewModel,
                     onBack = { navController.popBackStack() },
+                )
+            }
+
+            composable<Route.Watchlist> {
+                val watchlistViewModel = koinViewModel<WatchlistViewModel>()
+                WatchlistScreenRoot(
+                    viewModel = watchlistViewModel,
+                    onMovieClick = { id -> navController.navigate(Route.MovieDetails(id))}
                 )
             }
         }

@@ -12,6 +12,7 @@ import com.dusanstoiljkovic.reelog.movie.domain.WatchlistRepository
 import com.dusanstoiljkovic.reelog.movie.presentation.details.MovieDetailsViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.search.SearchViewModel
 import com.dusanstoiljkovic.reelog.movie.data.local.DatabaseFactory
+import com.dusanstoiljkovic.reelog.movie.presentation.watchlist.WatchlistViewModel
 import org.koin.dsl.module
 import org.koin.core.module.dsl.viewModel
 
@@ -23,11 +24,8 @@ val movieModule = module {
     single { MovieApi(get()) }
     single<MovieRepository> { DefaultMovieRepository(get()) }
     viewModel { SearchViewModel(get()) }
-    viewModel { MovieDetailsViewModel(
-        get(),
-        get(),
-        watchlistRepository = get()
-    ) }
+    viewModel { MovieDetailsViewModel(get(), get(), watchlistRepository = get()) }
+    viewModel { WatchlistViewModel(get()) }
 }
 
 val databaseModule = module {
