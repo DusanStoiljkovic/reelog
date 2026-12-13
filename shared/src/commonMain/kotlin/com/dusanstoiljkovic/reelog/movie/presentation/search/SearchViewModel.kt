@@ -58,4 +58,6 @@ class SearchViewModel(
             }
         }
     }
+
+    fun onRetry() {}
 }

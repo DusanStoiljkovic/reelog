@@ -16,11 +16,18 @@ import reelog.shared.generated.resources.inter_medium
 import reelog.shared.generated.resources.inter_regular
 import reelog.shared.generated.resources.inter_semibold
 
+/** Colors from the design that have no Material slot. */
+object ReelogColors {
+    val Star = Color(0xFFFFC24D)
+    val OnErrorContainer = Color(0xFFFFDAD6)
+    val Scrim = Color(0x73000000) // black 45 %, behind buttons on the backdrop
+}
+
 private val DarkColors = darkColorScheme(
     primary = Color(0xFFFF6B9A),
     onPrimary = Color(0xFF3B0018),
     primaryContainer = Color(0xFF5C1636),
-    onPrimaryContainer = Color(0xFFFF8DB1),
+    onPrimaryContainer = Color(0xFFFFD9E3),
     background = Color(0xFF131316),
     onBackground = Color(0xFFECEAF0),
     surface = Color(0xFF131316),
@@ -33,6 +40,7 @@ private val DarkColors = darkColorScheme(
     outline = Color(0xFF8C8996),
     outlineVariant = Color(0xFF3A3941),
     errorContainer = Color(0xFF5C1A1A),
+    onErrorContainer = Color(0xFFFFDAD6),
 )
 
 @Composable
@@ -44,14 +52,20 @@ private fun reelogTypography(): Typography {
         Font(Res.font.inter_semibold, FontWeight.SemiBold),
     )
     return Typography(
-        headlineMedium = TextStyle(fontFamily = bricolage, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 34.sp),
-        titleLarge = TextStyle(fontFamily = bricolage, fontWeight = FontWeight.Bold, fontSize = 22.sp, lineHeight = 28.sp),
+        // Details title
+        headlineMedium = TextStyle(fontFamily = bricolage, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.3).sp),
+        // Screen titles and empty-state titles
+        headlineSmall = TextStyle(fontFamily = bricolage, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp),
+        // Section titles ("Top cast", "Recent searches")
+        titleLarge = TextStyle(fontFamily = bricolage, fontWeight = FontWeight.Bold, fontSize = 20.sp, lineHeight = 28.sp),
+        // Movie title in a list row
         titleMedium = TextStyle(fontFamily = bricolage, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 24.sp),
         bodyLarge = TextStyle(fontFamily = inter, fontSize = 16.sp, lineHeight = 24.sp),
-        bodyMedium = TextStyle(fontFamily = inter, fontSize = 14.sp, lineHeight = 20.sp),
+        bodyMedium = TextStyle(fontFamily = inter, fontSize = 15.sp, lineHeight = 22.sp),
         bodySmall = TextStyle(fontFamily = inter, fontSize = 13.sp, lineHeight = 18.sp),
         labelLarge = TextStyle(fontFamily = inter, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 20.sp),
         labelMedium = TextStyle(fontFamily = inter, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 16.sp),
+        labelSmall = TextStyle(fontFamily = inter, fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp),
     )
 }
 

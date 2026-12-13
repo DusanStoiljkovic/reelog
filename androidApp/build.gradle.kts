@@ -19,6 +19,10 @@ dependencies {
     debugImplementation(libs.compose.uiTooling)
 
     implementation(libs.koin.android)
+
+    testImplementation(libs.koin.test)
+    testImplementation(libs.junit)
+    testImplementation(libs.ktor.client.core)
 }
 
 android {

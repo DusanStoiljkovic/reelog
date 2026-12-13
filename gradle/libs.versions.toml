@@ -48,6 +48,8 @@ navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-co
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room"}
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room"}
 androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite"}
+koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin"}
+junit = { module = "junit:junit", version = "4.13.2"}
 
 
 

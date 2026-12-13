@@ -20,4 +20,12 @@ class MovieApi(private val httpClient: HttpClient) {
         return httpClient.get("movie/$movieId").body()
     }
 
+    suspend fun getTrending(): MovieSearchResponseDto {
+        return httpClient.get("trending/movie/week").body()
+    }
+
+    suspend fun getNowPlaying(): MovieSearchResponseDto {
+        return httpClient.get("movie/now_playing").body()
+    }
+
 }

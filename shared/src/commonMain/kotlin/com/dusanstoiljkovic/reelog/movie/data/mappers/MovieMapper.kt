@@ -11,5 +11,6 @@ fun MovieDto.toMovie(): Movie {
         posterUrl = posterPath?.let { "https://image.tmdb.org/t/p/w342$it"},
         rating = voteAverage,
         overview = overview,
+        backdropUrl = backdropPath?.let { "https://image.tmdb.org/t/p/w780$it" },
     )
 }

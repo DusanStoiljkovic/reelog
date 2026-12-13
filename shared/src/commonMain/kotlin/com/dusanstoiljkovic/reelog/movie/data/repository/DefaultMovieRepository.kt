@@ -17,4 +17,12 @@ class DefaultMovieRepository(private val movieApi: MovieApi) : MovieRepository {
     override suspend fun getMovieDetails(id: Int): Result<MovieDetails> {
         return safeCall { movieApi.getMovieDetails(id).toMovieDetails() }
     }
+
+    override suspend fun getTrending(): Result<List<Movie>> {
+        return safeCall { movieApi.getTrending().results.map { it.toMovie() }}
+    }
+
+    override suspend fun getNowPlaying(): Result<List<Movie>> {
+        return safeCall { movieApi.getNowPlaying().results.map { it.toMovie() }}
+    }
 }
