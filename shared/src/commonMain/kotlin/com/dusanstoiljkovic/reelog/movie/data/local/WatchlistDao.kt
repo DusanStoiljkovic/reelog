@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface WatchlistDao {
-
     @Upsert
     suspend fun add(movie: WatchlistEntity)
 

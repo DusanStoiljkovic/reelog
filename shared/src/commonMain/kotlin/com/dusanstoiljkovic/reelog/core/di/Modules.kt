@@ -34,4 +34,5 @@ val databaseModule = module {
     single { createRoomDatabase(get<DatabaseFactory>()) }
     single { get<AppDatabase>().watchlistDao() }
     single<WatchlistRepository> { DefaultWatchlistRepository(get()) }
+    single { get<AppDatabase>().diaryDao() }
 }
