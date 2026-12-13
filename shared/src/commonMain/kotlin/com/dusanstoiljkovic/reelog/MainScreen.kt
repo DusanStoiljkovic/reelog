@@ -29,6 +29,7 @@ import com.dusanstoiljkovic.reelog.core.presentation.about.AboutScreen
 import com.dusanstoiljkovic.reelog.core.presentation.navigation.Route
 import com.dusanstoiljkovic.reelog.movie.presentation.details.MovieDetailsScreenRoot
 import com.dusanstoiljkovic.reelog.movie.presentation.details.MovieDetailsViewModel
+import com.dusanstoiljkovic.reelog.movie.presentation.diary.DiaryViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.discover.DiscoverScreen
 import com.dusanstoiljkovic.reelog.movie.presentation.discover.DiscoverScreenRoot
 import com.dusanstoiljkovic.reelog.movie.presentation.discover.DiscoverViewModel
@@ -100,7 +101,8 @@ fun MainScreen() {
 
             composable<Route.MyMovies> {
                 MyMoviesScreenRoot(
-                    viewModel = koinViewModel<WatchlistViewModel>(),
+                    watchlistViewModel = koinViewModel<WatchlistViewModel>(),
+                    diaryViewModel = koinViewModel<DiaryViewModel>(),
                     onMovieClick = { id -> navController.navigate(Route.MovieDetails(id)) },
                     onSearchClick = { navController.navigateToTab(Route.Search) },
                 )

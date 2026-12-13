@@ -2,115 +2,25 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "fb7f4e9bf390665067499189a2977d6d",
+    "identityHash": "849b50c373cedc4451a6fa13956bc7b4",
     "entities": [
       {
         "tableName": "WatchlistEntity",
         "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `title` TEXT NOT NULL, `posterUrl` TEXT, `year` INTEGER, `rating` REAL NOT NULL, `addedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "title",
-            "columnName": "title",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "posterUrl",
-            "columnName": "posterUrl",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "year",
-            "columnName": "year",
-            "affinity": "INTEGER"
-          },
-          {
-            "fieldPath": "rating",
-            "columnName": "rating",
-            "affinity": "REAL",
-            "notNull": true
-          },
-          {
-            "fieldPath": "addedAt",
-            "columnName": "addedAt",
-            "affinity": "INTEGER",
-            "notNull": true
-          }
+          { "fieldPath": "id", "columnName": "id", "affinity": "INTEGER", "notNull": true },
+          { "fieldPath": "title", "columnName": "title", "affinity": "TEXT", "notNull": true },
+          { "fieldPath": "posterUrl", "columnName": "posterUrl", "affinity": "TEXT" },
+          { "fieldPath": "year", "columnName": "year", "affinity": "INTEGER" },
+          { "fieldPath": "rating", "columnName": "rating", "affinity": "REAL", "notNull": true },
+          { "fieldPath": "addedAt", "columnName": "addedAt", "affinity": "INTEGER", "notNull": true }
         ],
-        "primaryKey": {
-          "autoGenerate": false,
-          "columnNames": [
-            "id"
-          ]
-        }
-      },
-      {
-        "tableName": "DiaryEntity",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`entryId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `movieId` INTEGER NOT NULL, `title` TEXT NOT NULL, `posterUrl` TEXT, `year` INTEGER, `rating` REAL NOT NULL, `note` TEXT, `watchedAt` INTEGER NOT NULL)",
-        "fields": [
-          {
-            "fieldPath": "entryId",
-            "columnName": "entryId",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "movieId",
-            "columnName": "movieId",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "title",
-            "columnName": "title",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "posterUrl",
-            "columnName": "posterUrl",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "year",
-            "columnName": "year",
-            "affinity": "INTEGER"
-          },
-          {
-            "fieldPath": "rating",
-            "columnName": "rating",
-            "affinity": "REAL",
-            "notNull": true
-          },
-          {
-            "fieldPath": "note",
-            "columnName": "note",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "watchedAt",
-            "columnName": "watchedAt",
-            "affinity": "INTEGER",
-            "notNull": true
-          }
-        ],
-        "primaryKey": {
-          "autoGenerate": true,
-          "columnNames": [
-            "entryId"
-          ]
-        }
+        "primaryKey": { "autoGenerate": false, "columnNames": ["id"] }
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fb7f4e9bf390665067499189a2977d6d')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '849b50c373cedc4451a6fa13956bc7b4')"
     ]
   }
 }

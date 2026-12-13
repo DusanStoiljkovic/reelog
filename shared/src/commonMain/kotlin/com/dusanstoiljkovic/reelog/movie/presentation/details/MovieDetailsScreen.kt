@@ -78,6 +78,9 @@ fun MovieDetailsScreenRoot(
         state = state,
         onBack = onBack,
         onToggleWatchlist = viewModel::onToggleWatchlist,
+        onMarkWatched = viewModel::onMarkWatchedClick,
+        onDismissWatchedSheet = viewModel::onDismissWatchedSheet,
+        onSaveDiaryEntry = viewModel::onSaveDiaryEntry,
     )
 }
 
@@ -86,7 +89,9 @@ fun MovieDetailsScreen(
     state: MovieDetailsUiState,
     onBack: () -> Unit,
     onToggleWatchlist: () -> Unit,
-    onMarkWatched: (() -> Unit)? = null,
+    onMarkWatched: () -> Unit,
+    onDismissWatchedSheet: () -> Unit,
+    onSaveDiaryEntry: (rating: Double, note: String?, watchedAt: Long) -> Unit,
 ) {
     when {
         state.isLoading -> Box(Modifier.fillMaxSize()) {
@@ -111,9 +116,20 @@ fun MovieDetailsScreen(
         state.movie != null -> MovieDetailsContent(
             movie = state.movie,
             isInWatchlist = state.isInWatchlist,
+            isWatched = state.isWatched,
             onBack = onBack,
             onToggleWatchlist = onToggleWatchlist,
             onMarkWatched = onMarkWatched,
+        )
+    }
+
+    val movie = state.movie
+    if (state.isWatchedSheetOpen && movie != null) {
+        MarkWatchedSheet(
+            movieTitle = movie.title,
+            movieYear = movie.year,
+            onDismiss = onDismissWatchedSheet,
+            onSave = onSaveDiaryEntry,
         )
     }
 }
@@ -134,9 +150,10 @@ private fun TopBackButton(onBack: () -> Unit) {
 private fun MovieDetailsContent(
     movie: MovieDetails,
     isInWatchlist: Boolean,
+    isWatched: Boolean,
     onBack: () -> Unit,
     onToggleWatchlist: () -> Unit,
-    onMarkWatched: (() -> Unit)?,
+    onMarkWatched: () -> Unit,
 ) {
     val uriHandler = LocalUriHandler.current
 
@@ -192,15 +209,14 @@ private fun MovieDetailsContent(
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (onMarkWatched != null) {
-                    PillButton(
-                        text = "Mark as watched",
-                        style = PillStyle.Secondary,
-                        icon = Res.drawable.ic_eye,
-                        onClick = onMarkWatched,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
+                // Already in the diary: same button, logs another viewing
+                PillButton(
+                    text = if (isWatched) "Log again" else "Mark as watched",
+                    style = PillStyle.Secondary,
+                    icon = if (isWatched) Res.drawable.ic_check else Res.drawable.ic_eye,
+                    onClick = onMarkWatched,
+                    modifier = Modifier.weight(1f),
+                )
                 PillButton(
                     text = "Watch trailer",
                     style = PillStyle.Outlined,
@@ -233,6 +249,8 @@ private fun Hero(
                 .height(BackdropHeight)
                 .background(MaterialTheme.colorScheme.surfaceVariant),
         )
+
+        // Round see-through buttons on top of the backdrop
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -256,6 +274,7 @@ private fun Hero(
             )
         }
 
+        // Poster overlaps the backdrop by 84 dp; title sits next to it, below the backdrop
         Row(
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = BackdropHeight - PosterOverlap),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -278,7 +297,7 @@ private fun Hero(
             ) {
                 Text(
                     text = movie.title,
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 val meta = listOfNotNull(

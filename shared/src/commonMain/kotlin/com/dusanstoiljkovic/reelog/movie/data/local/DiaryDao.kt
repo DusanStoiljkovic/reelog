@@ -11,7 +11,7 @@ interface DiaryDao {
     suspend fun add(movie: DiaryEntity)
 
     @Query("DELETE FROM DiaryEntity WHERE entryId = :entryId")
-    suspend fun remove(entryId: Int)
+    suspend fun remove(entryId: Long)
 
     @Query("SELECT * FROM DiaryEntity ORDER BY watchedAt DESC")
     fun getAll(): Flow<List<DiaryEntity>>

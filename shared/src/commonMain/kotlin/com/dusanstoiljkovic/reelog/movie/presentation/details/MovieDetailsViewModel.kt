@@ -7,6 +7,8 @@ import androidx.navigation.toRoute
 import com.dusanstoiljkovic.reelog.core.domain.Result
 import com.dusanstoiljkovic.reelog.core.presentation.navigation.Route
 import com.dusanstoiljkovic.reelog.movie.data.mappers.toMovie
+import com.dusanstoiljkovic.reelog.movie.domain.DiaryEntry
+import com.dusanstoiljkovic.reelog.movie.domain.DiaryRepository
 import com.dusanstoiljkovic.reelog.movie.domain.MovieRepository
 import com.dusanstoiljkovic.reelog.movie.domain.WatchlistRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,7 +19,8 @@ import kotlinx.coroutines.launch
 class MovieDetailsViewModel(
     savedStateHandle: SavedStateHandle,
     private val repository: MovieRepository,
-    private val watchlistRepository: WatchlistRepository
+    private val watchlistRepository: WatchlistRepository,
+    private val diaryRepository: DiaryRepository
 ) : ViewModel() {
 
     private val movieId = savedStateHandle.toRoute<Route.MovieDetails>().movieId
@@ -27,6 +30,7 @@ class MovieDetailsViewModel(
     init {
         load()
         observeWatchlist()
+        observeWatched()
     }
 
     private fun load() {
@@ -47,6 +51,14 @@ class MovieDetailsViewModel(
         }
     }
 
+    private fun observeWatched() {
+        viewModelScope.launch {
+            diaryRepository.isWatched(movieId).collect { saved ->
+                _state.update { it.copy(isWatched = saved) }
+            }
+        }
+    }
+
     fun onToggleWatchlist() {
         viewModelScope.launch {
             if(state.value.isInWatchlist) {
@@ -55,6 +67,36 @@ class MovieDetailsViewModel(
                state.value.movie?.let {movie ->
                    watchlistRepository.add(movie.toMovie())
                }
+            }
+        }
+    }
+
+    fun onMarkWatchedClick() {
+        _state.update { it.copy(isWatchedSheetOpen = true) }
+    }
+
+    fun onDismissWatchedSheet() {
+        _state.update { it.copy(isWatchedSheetOpen = false) }
+    }
+
+    fun onSaveDiaryEntry(rating: Double, note: String?, watchedAt: Long) {
+        val movie = _state.value.movie ?: return
+        val diaryEntry = DiaryEntry(
+            movieId = movie.id,
+            title = movie.title,
+            posterUrl = movie.posterUrl,
+            year = movie.year,
+            rating = rating,
+            note = note?.trim()?.takeIf { it.isNotEmpty() },
+            watchedAt = watchedAt
+        )
+
+        _state.update { it.copy(isWatchedSheetOpen = false) }
+
+        viewModelScope.launch {
+            diaryRepository.add(diaryEntry)
+            if(state.value.isInWatchlist) {
+                watchlistRepository.remove(movie.id)
             }
         }
     }

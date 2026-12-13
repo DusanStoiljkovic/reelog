@@ -54,6 +54,9 @@ import com.dusanstoiljkovic.reelog.core.presentation.components.ReelogIconButton
 import com.dusanstoiljkovic.reelog.core.presentation.components.ScreenHeader
 import com.dusanstoiljkovic.reelog.movie.domain.Movie
 import com.dusanstoiljkovic.reelog.movie.presentation.components.StateMessage
+import com.dusanstoiljkovic.reelog.movie.presentation.diary.DiaryList
+import com.dusanstoiljkovic.reelog.movie.presentation.diary.DiaryUiState
+import com.dusanstoiljkovic.reelog.movie.presentation.diary.DiaryViewModel
 import org.jetbrains.compose.resources.painterResource
 import reelog.shared.generated.resources.Res
 import reelog.shared.generated.resources.ic_bookmark_add
@@ -63,25 +66,31 @@ import reelog.shared.generated.resources.ic_search
 
 @Composable
 fun MyMoviesScreenRoot(
-    viewModel: WatchlistViewModel,
+    watchlistViewModel: WatchlistViewModel,
+    diaryViewModel: DiaryViewModel,
     onMovieClick: (Int) -> Unit,
     onSearchClick: () -> Unit,
 ) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val state by watchlistViewModel.state.collectAsStateWithLifecycle()
+    val diaryState by diaryViewModel.state.collectAsStateWithLifecycle()
     MyMoviesScreen(
         state = state,
+        diaryState = diaryState,
         onMovieClick = onMovieClick,
         onSearchClick = onSearchClick,
-        onSortChange = viewModel::onSortChange,
+        onSortChange = watchlistViewModel::onSortChange,
+        onDeleteDiaryEntry = diaryViewModel::onDelete,
     )
 }
 
 @Composable
 fun MyMoviesScreen(
     state: WatchlistUiState,
+    diaryState: DiaryUiState,
     onMovieClick: (Int) -> Unit,
     onSearchClick: () -> Unit,
     onSortChange: (WatchlistSort) -> Unit,
+    onDeleteDiaryEntry: (Long) -> Unit,
 ) {
     // Which inner tab is open is pure UI state, so it lives here, not in the ViewModel.
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
@@ -101,7 +110,7 @@ fun MyMoviesScreen(
         MyMoviesTabs(
             selectedTab = selectedTab,
             watchlistCount = state.movies.size,
-            watchedCount = 0, // Diary još ne postoji
+            watchedCount = diaryState.entries.size,
             onTabSelected = { selectedTab = it },
         )
 
@@ -111,10 +120,10 @@ fun MyMoviesScreen(
                 .fillMaxWidth(),
         ) {
             when {
-                selectedTab == 1 -> StateMessage(
-                    icon = Res.drawable.ic_eye,
-                    title = "Nothing watched yet",
-                    description = "Films you mark as watched will show up here with your rating.",
+                selectedTab == 1 -> WatchedTab(
+                    state = diaryState,
+                    onMovieClick = onMovieClick,
+                    onDelete = onDeleteDiaryEntry,
                 )
 
                 state.isLoading -> CircularProgressIndicator(
@@ -143,6 +152,31 @@ fun MyMoviesScreen(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun WatchedTab(
+    state: DiaryUiState,
+    onMovieClick: (Int) -> Unit,
+    onDelete: (Long) -> Unit,
+) {
+    when {
+        state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+        }
+
+        state.entries.isEmpty() -> StateMessage(
+            icon = Res.drawable.ic_eye,
+            title = "Nothing watched yet",
+            description = "Open a film and tap “Mark as watched” to log it here with your rating.",
+        )
+
+        else -> DiaryList(
+            entries = state.entries,
+            onMovieClick = onMovieClick,
+            onDelete = onDelete,
+        )
     }
 }
 

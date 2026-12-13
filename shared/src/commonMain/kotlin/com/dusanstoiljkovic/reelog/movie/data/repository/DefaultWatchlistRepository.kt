@@ -1,8 +1,10 @@
-package com.dusanstoiljkovic.reelog.movie.domain
+package com.dusanstoiljkovic.reelog.movie.data.repository
 
 import com.dusanstoiljkovic.reelog.movie.data.local.WatchlistDao
 import com.dusanstoiljkovic.reelog.movie.data.mappers.toEntity
 import com.dusanstoiljkovic.reelog.movie.data.mappers.toMovie
+import com.dusanstoiljkovic.reelog.movie.domain.Movie
+import com.dusanstoiljkovic.reelog.movie.domain.WatchlistRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlin.time.Clock

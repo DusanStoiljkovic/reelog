@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -46,6 +47,7 @@ fun PillButton(
     icon: DrawableResource? = null,
     trailingIcon: DrawableResource? = null,
     height: Dp = 48.dp,
+    enabled: Boolean = true,
 ) {
     val colors = MaterialTheme.colorScheme
     val (container, content) = when (style) {
@@ -65,7 +67,10 @@ fun PillButton(
 
     Surface(
         onClick = onClick,
-        modifier = modifier.height(height),
+        enabled = enabled,
+        modifier = modifier
+            .height(height)
+            .alpha(if (enabled) 1f else 0.38f),
         shape = CircleShape,
         color = container,
         contentColor = content,
