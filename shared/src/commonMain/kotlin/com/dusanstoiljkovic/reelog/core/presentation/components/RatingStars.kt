@@ -24,7 +24,6 @@ import reelog.shared.generated.resources.Res
 import reelog.shared.generated.resources.ic_star
 import reelog.shared.generated.resources.ic_star_outline
 
-/** Read-only row of five stars with half steps, e.g. 3.5 → ★★★½☆ */
 @Composable
 fun RatingStars(
     rating: Double,

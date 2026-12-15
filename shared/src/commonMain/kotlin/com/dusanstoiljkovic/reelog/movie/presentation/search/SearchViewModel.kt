@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import reelog.shared.generated.resources.Res
 
 class SearchViewModel(
     private val movieRepository: MovieRepository
@@ -59,5 +58,5 @@ class SearchViewModel(
         }
     }
 
-    fun onRetry() {}
+    fun onRetry() = onSearch()
 }

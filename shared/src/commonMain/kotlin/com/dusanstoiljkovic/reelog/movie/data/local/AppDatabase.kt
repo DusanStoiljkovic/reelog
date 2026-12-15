@@ -6,7 +6,9 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
 
-@Database(entities = [WatchlistEntity::class, DiaryEntity::class], version = 2, autoMigrations = [AutoMigration(from = 1, to = 2)])
+@Database(
+    entities = [WatchlistEntity::class, DiaryEntity::class],
+    version = 3, autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)])
 @ConstructedBy(AppDatabaseConstructor::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun watchlistDao(): WatchlistDao

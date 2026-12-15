@@ -1,9 +1,14 @@
 package com.dusanstoiljkovic.reelog.core.presentation.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -16,11 +21,31 @@ import reelog.shared.generated.resources.inter_medium
 import reelog.shared.generated.resources.inter_regular
 import reelog.shared.generated.resources.inter_semibold
 
-/** Colors from the design that have no Material slot. */
+@Immutable
+data class ReelogExtraColors(
+    val star: Color,
+    val onErrorContainer: Color,
+    val scrim: Color,
+)
+
+private val DarkExtraColors = ReelogExtraColors(
+    star = Color(0xFFFFC24D),
+    onErrorContainer = Color(0xFFFFDAD6),
+    scrim = Color(0x73000000),
+)
+
+private val LightExtraColors = ReelogExtraColors(
+    star = Color(0xFFB86E00),
+    onErrorContainer = Color(0xFF410002),
+    scrim = Color(0x73000000),
+)
+
+private val LocalReelogColors = staticCompositionLocalOf { DarkExtraColors }
+
 object ReelogColors {
-    val Star = Color(0xFFFFC24D)
-    val OnErrorContainer = Color(0xFFFFDAD6)
-    val Scrim = Color(0x73000000) // black 45 %, behind buttons on the backdrop
+    val Star: Color @Composable get() = LocalReelogColors.current.star
+    val OnErrorContainer: Color @Composable get() = LocalReelogColors.current.onErrorContainer
+    val Scrim: Color @Composable get() = LocalReelogColors.current.scrim
 }
 
 private val DarkColors = darkColorScheme(
@@ -43,6 +68,26 @@ private val DarkColors = darkColorScheme(
     onErrorContainer = Color(0xFFFFDAD6),
 )
 
+private val LightColors = lightColorScheme(
+    primary = Color(0xFFB3245C),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFFFD9E3),
+    onPrimaryContainer = Color(0xFF3E0019),
+    background = Color(0xFFFBF9FB),
+    onBackground = Color(0xFF1B1A1F),
+    surface = Color(0xFFFBF9FB),
+    onSurface = Color(0xFF1B1A1F),
+    surfaceVariant = Color(0xFFE7E3EA),
+    onSurfaceVariant = Color(0xFF57545E),
+    surfaceContainer = Color(0xFFF4F1F5),
+    surfaceContainerHigh = Color(0xFFEEEAF0),
+    surfaceContainerHighest = Color(0xFFE7E3EA),
+    outline = Color(0xFF7A7682),
+    outlineVariant = Color(0xFFD8D3DC),
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF410002),
+)
+
 @Composable
 private fun reelogTypography(): Typography {
     val bricolage = FontFamily(Font(Res.font.bricolage_grotesque_bold, FontWeight.Bold))
@@ -52,13 +97,9 @@ private fun reelogTypography(): Typography {
         Font(Res.font.inter_semibold, FontWeight.SemiBold),
     )
     return Typography(
-        // Details title
         headlineMedium = TextStyle(fontFamily = bricolage, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.3).sp),
-        // Screen titles and empty-state titles
         headlineSmall = TextStyle(fontFamily = bricolage, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp),
-        // Section titles ("Top cast", "Recent searches")
         titleLarge = TextStyle(fontFamily = bricolage, fontWeight = FontWeight.Bold, fontSize = 20.sp, lineHeight = 28.sp),
-        // Movie title in a list row
         titleMedium = TextStyle(fontFamily = bricolage, fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 24.sp),
         bodyLarge = TextStyle(fontFamily = inter, fontSize = 16.sp, lineHeight = 24.sp),
         bodyMedium = TextStyle(fontFamily = inter, fontSize = 15.sp, lineHeight = 22.sp),
@@ -70,10 +111,17 @@ private fun reelogTypography(): Typography {
 }
 
 @Composable
-fun ReelogTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = DarkColors,
-        typography = reelogTypography(),
-        content = content,
-    )
+fun ReelogTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    CompositionLocalProvider(
+        LocalReelogColors provides if (darkTheme) DarkExtraColors else LightExtraColors,
+    ) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) DarkColors else LightColors,
+            typography = reelogTypography(),
+            content = content,
+        )
+    }
 }

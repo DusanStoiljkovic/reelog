@@ -16,21 +16,30 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dusanstoiljkovic.reelog.core.domain.ThemeMode
 import com.dusanstoiljkovic.reelog.core.presentation.components.PillButton
 import com.dusanstoiljkovic.reelog.core.presentation.components.PillStyle
 import com.dusanstoiljkovic.reelog.core.presentation.components.ScreenHeader
+import com.dusanstoiljkovic.reelog.core.presentation.theme.ThemeViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.discover.AppMark
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -44,7 +53,24 @@ private const val APP_VERSION = "1.0.0"
 private const val GITHUB_URL = "https://github.com/DusanStoiljkovic/reelog"
 
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
+fun AboutScreenRoot(
+    themeViewModel: ThemeViewModel,
+    onBack: () -> Unit,
+) {
+    val themeMode by themeViewModel.themeMode.collectAsStateWithLifecycle()
+    AboutScreen(
+        themeMode = themeMode ?: ThemeMode.SYSTEM,
+        onThemeChange = themeViewModel::onThemeChange,
+        onBack = onBack,
+    )
+}
+
+@Composable
+fun AboutScreen(
+    themeMode: ThemeMode,
+    onThemeChange: (ThemeMode) -> Unit,
+    onBack: () -> Unit,
+) {
     val uriHandler = LocalUriHandler.current
     val colors = MaterialTheme.colorScheme
 
@@ -102,6 +128,13 @@ fun AboutScreen(onBack: () -> Unit) {
                     subtitle = "Your watchlist stays on this device",
                 )
             }
+
+            // Appearance
+            AppearanceCard(
+                themeMode = themeMode,
+                onThemeChange = onThemeChange,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
+            )
 
             // TMDB attribution (required by the TMDB API terms)
             Column(
@@ -186,4 +219,56 @@ private fun RowDivider() {
         color = MaterialTheme.colorScheme.outlineVariant,
         modifier = Modifier.padding(start = 56.dp),
     )
+}
+
+private val ThemeOptions = listOf(
+    ThemeMode.SYSTEM to "System",
+    ThemeMode.LIGHT to "Light",
+    ThemeMode.DARK to "Dark",
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AppearanceCard(
+    themeMode: ThemeMode,
+    onThemeChange: (ThemeMode) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(colors.surfaceContainerHigh, RoundedCornerShape(16.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = "APPEARANCE",
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp),
+            color = colors.onSurfaceVariant,
+        )
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            ThemeOptions.forEachIndexed { index, (mode, label) ->
+                SegmentedButton(
+                    selected = themeMode == mode,
+                    onClick = { onThemeChange(mode) },
+                    shape = SegmentedButtonDefaults.itemShape(index = index, count = ThemeOptions.size),
+                    colors = SegmentedButtonDefaults.colors(
+                        activeContainerColor = colors.primaryContainer,
+                        activeContentColor = colors.onPrimaryContainer,
+                        activeBorderColor = colors.outline,
+                        inactiveContainerColor = Color.Transparent,
+                        inactiveContentColor = colors.onSurface,
+                        inactiveBorderColor = colors.outline,
+                    ),
+                    label = {
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    },
+                )
+            }
+        }
+    }
 }

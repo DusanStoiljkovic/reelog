@@ -12,7 +12,9 @@ fun DiaryEntity.toDiaryEntry(): DiaryEntry {
         year = year,
         rating = rating,
         note = note,
-        watchedAt = watchedAt
+        watchedAt = watchedAt,
+        runtimeMinutes = runtimeMinutes,
+        genres = genres?.split("|")?.filter { it.isNotBlank() } ?: emptyList()
     )
 }
 
@@ -25,6 +27,8 @@ fun DiaryEntry.toDiaryEntity(): DiaryEntity {
         year = year,
         rating = rating,
         note = note,
-        watchedAt = watchedAt
+        watchedAt = watchedAt,
+        runtimeMinutes = runtimeMinutes,
+        genres = genres.takeIf { it.isNotEmpty() }?.joinToString("|")
     )
 }

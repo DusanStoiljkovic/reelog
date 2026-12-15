@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -26,7 +27,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.dusanstoiljkovic.reelog.core.presentation.about.AboutScreen
+import com.dusanstoiljkovic.reelog.core.presentation.about.AboutScreenRoot
 import com.dusanstoiljkovic.reelog.core.presentation.navigation.Route
+import com.dusanstoiljkovic.reelog.core.presentation.theme.ThemeViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.details.MovieDetailsScreenRoot
 import com.dusanstoiljkovic.reelog.movie.presentation.details.MovieDetailsViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.diary.DiaryViewModel
@@ -36,6 +39,7 @@ import com.dusanstoiljkovic.reelog.movie.presentation.discover.DiscoverViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.search.SearchScreenRoot
 import com.dusanstoiljkovic.reelog.movie.presentation.search.SearchViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.stats.StatsScreen
+import com.dusanstoiljkovic.reelog.movie.presentation.stats.StatsViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.watchlist.MyMoviesScreenRoot
 import com.dusanstoiljkovic.reelog.movie.presentation.watchlist.WatchlistViewModel
 import org.jetbrains.compose.resources.DrawableResource
@@ -79,7 +83,7 @@ fun MainScreen() {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Route.Search,
+            startDestination = Route.Discover,
             modifier = Modifier.padding(innerPadding),
         ) {
             composable<Route.Discover> {
@@ -109,7 +113,12 @@ fun MainScreen() {
             }
 
             composable<Route.Stats> {
-                StatsScreen()
+                val viewModel = koinViewModel<StatsViewModel>()
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                StatsScreen(
+                    state = state,
+                    onYearChange = viewModel::onYearChange
+                )
             }
 
             composable<Route.MovieDetails> {
@@ -120,7 +129,10 @@ fun MainScreen() {
             }
 
             composable<Route.About> {
-                AboutScreen(onBack = { navController.popBackStack() })
+                AboutScreenRoot(
+                    themeViewModel = koinViewModel<ThemeViewModel>(),
+                    onBack = { navController.popBackStack() }
+                )
             }
         }
     }

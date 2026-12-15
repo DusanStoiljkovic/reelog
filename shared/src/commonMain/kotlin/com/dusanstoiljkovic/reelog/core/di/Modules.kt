@@ -1,7 +1,10 @@
 package com.dusanstoiljkovic.reelog.core.di
 
+import com.dusanstoiljkovic.reelog.core.data.DefaultSettingsRepository
 import com.dusanstoiljkovic.reelog.core.data.HttpClientFactory
 import com.dusanstoiljkovic.reelog.core.data.createHttpEngine
+import com.dusanstoiljkovic.reelog.core.domain.SettingsRepository
+import com.dusanstoiljkovic.reelog.core.presentation.theme.ThemeViewModel
 import com.dusanstoiljkovic.reelog.movie.data.local.AppDatabase
 import com.dusanstoiljkovic.reelog.movie.data.local.createRoomDatabase
 import com.dusanstoiljkovic.reelog.movie.data.network.MovieApi
@@ -16,6 +19,7 @@ import com.dusanstoiljkovic.reelog.movie.data.repository.DefaultDiaryRepository
 import com.dusanstoiljkovic.reelog.movie.domain.DiaryRepository
 import com.dusanstoiljkovic.reelog.movie.presentation.diary.DiaryViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.discover.DiscoverViewModel
+import com.dusanstoiljkovic.reelog.movie.presentation.stats.StatsViewModel
 import com.dusanstoiljkovic.reelog.movie.presentation.watchlist.WatchlistViewModel
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
@@ -34,6 +38,7 @@ val movieModule = module {
     viewModel { WatchlistViewModel(get()) }
     viewModel { DiscoverViewModel(get(), get()) }
     viewModel { DiaryViewModel(get()) }
+    viewModel { StatsViewModel(get()) }
 }
 
 val databaseModule = module {
@@ -42,4 +47,9 @@ val databaseModule = module {
     single<WatchlistRepository> { DefaultWatchlistRepository(get()) }
     single { get<AppDatabase>().diaryDao() }
     singleOf(::DefaultDiaryRepository) { bind<DiaryRepository>()}
+}
+
+val settingsModule = module {
+    singleOf(::DefaultSettingsRepository) { bind<SettingsRepository>()}
+    viewModel { ThemeViewModel(get()) }
 }

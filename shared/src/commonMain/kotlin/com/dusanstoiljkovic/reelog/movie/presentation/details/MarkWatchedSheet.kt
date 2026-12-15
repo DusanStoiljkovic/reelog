@@ -52,12 +52,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.dusanstoiljkovic.reelog.core.domain.toUtcDate
+import com.dusanstoiljkovic.reelog.core.domain.todayAsUtcMillis
 import com.dusanstoiljkovic.reelog.core.presentation.components.PillButton
 import com.dusanstoiljkovic.reelog.core.presentation.components.PillStyle
 import com.dusanstoiljkovic.reelog.core.presentation.formatShort
 import com.dusanstoiljkovic.reelog.core.presentation.theme.ReelogColors
-import com.dusanstoiljkovic.reelog.core.presentation.toUtcDate
-import com.dusanstoiljkovic.reelog.core.presentation.todayAsUtcMillis
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import reelog.shared.generated.resources.Res
@@ -68,11 +68,6 @@ import reelog.shared.generated.resources.ic_star_outline
 
 private const val NOTE_LIMIT = 140
 
-/**
- * "Mark as watched" sheet from the design: date, rating (half stars) and an optional note.
- * What the user types here is a draft and stays in this composable; the ViewModel only
- * gets the final values through [onSave].
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MarkWatchedSheet(
@@ -238,7 +233,6 @@ private fun DateField(millis: Long, onClick: () -> Unit) {
     }
 }
 
-/** Five stars; tapping the left half of a star gives a half point. */
 @Composable
 private fun StarRatingInput(rating: Double, onRatingChange: (Double) -> Unit) {
     val currentOnChange by rememberUpdatedState(onRatingChange)
@@ -283,7 +277,6 @@ private fun Star(fill: Float) {
             )
         }
         if (fill > 0f) {
-            // Clip a full yellow star to the filled part (half or whole)
             Box(
                 Modifier
                     .fillMaxHeight()
@@ -336,6 +329,5 @@ private fun WatchedDatePicker(
     }
 }
 
-/** 4 → "4", 4.5 → "4.5" */
 fun formatRating(rating: Double): String =
     if (rating % 1.0 == 0.0) rating.toInt().toString() else rating.toString()

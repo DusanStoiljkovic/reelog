@@ -38,20 +38,16 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import com.dusanstoiljkovic.reelog.core.domain.toUtcDate
 import com.dusanstoiljkovic.reelog.core.presentation.components.RatingStars
 import com.dusanstoiljkovic.reelog.core.presentation.formatDayMonth
 import com.dusanstoiljkovic.reelog.core.presentation.theme.ReelogColors
-import com.dusanstoiljkovic.reelog.core.presentation.toUtcDate
 import com.dusanstoiljkovic.reelog.movie.domain.DiaryEntry
 import com.dusanstoiljkovic.reelog.movie.presentation.details.formatRating
 import org.jetbrains.compose.resources.painterResource
 import reelog.shared.generated.resources.Res
 import reelog.shared.generated.resources.ic_trash
 
-/**
- * Watched tab from the design: entries grouped by month ("DECEMBER 2026 · 2 films"),
- * newest first. Tap opens the film, long press offers to delete the entry.
- */
 @Composable
 fun DiaryList(
     entries: List<DiaryEntry>,
@@ -162,7 +158,6 @@ private fun DiaryRow(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(3.dp),
         ) {
-            // Title with the year in small grey type after it
             Text(
                 text = buildAnnotatedString {
                     append(entry.title)

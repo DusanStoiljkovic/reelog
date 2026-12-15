@@ -12,5 +12,7 @@ data class DiaryEntity(
     val year: Int? = null,
     val rating: Double,
     val note: String? = null,
-    val watchedAt: Long
+    val watchedAt: Long,
+    val runtimeMinutes: Int? = null,
+    val genres: String? = null
 )

@@ -88,7 +88,9 @@ class MovieDetailsViewModel(
             year = movie.year,
             rating = rating,
             note = note?.trim()?.takeIf { it.isNotEmpty() },
-            watchedAt = watchedAt
+            watchedAt = watchedAt,
+            runtimeMinutes = movie.runtimeMinutes,
+            genres = movie.genres
         )
 
         _state.update { it.copy(isWatchedSheetOpen = false) }
