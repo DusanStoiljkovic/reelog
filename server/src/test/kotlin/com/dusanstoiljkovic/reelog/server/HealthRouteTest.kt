@@ -10,7 +10,7 @@ import kotlin.test.assertEquals
 class HealthRouteTest {
     @Test
     fun healthReturnsOk() = testApplication {
-        application { module() }
+        application { module(databaseCheck = { true }) }
 
         val response = client.get("/v1/health")
 

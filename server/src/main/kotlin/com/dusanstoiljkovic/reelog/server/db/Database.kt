@@ -22,3 +22,10 @@ fun runMigrations(dataSource: DataSource) {
         .load()
         .migrate()
 }
+
+fun DataSource.isHealthy(): Boolean =
+    try {
+        connection.use { it.isValid(2)}
+    } catch (e: Exception) {
+        false
+    }

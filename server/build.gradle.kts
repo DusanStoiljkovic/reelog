@@ -26,6 +26,9 @@ dependencies {
     implementation(libs.flyway.core)
     implementation(libs.flyway.postgresql)
     implementation(libs.hikari)
+    implementation(libs.ktor.server.status.pages)
+    implementation(libs.ktor.server.call.logging)
+    implementation(libs.ktor.server.call.id)
     runtimeOnly(libs.postgresql)
 
     testImplementation(libs.ktor.server.test.host)
